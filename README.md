@@ -1,5 +1,7 @@
 # CLOY security for Claude Code
 
+**Install from this repository:** `/plugin marketplace add clovin-security/cloy-claude-code-plugin`, then `/plugin install cloy-security@cloy-security`. The plugin connects to the hosted CLOY MCP server (`https://mcp.clovinsec.com/api/v1/mcp`) and needs a CLOY account; read scopes are the default. MIT licensed.
+
 This native Claude Code plugin uses the hosted CLOY HTTP MCP endpoint. Its fourteen skills and eight local agents guide approved security assessments, findings, compliance, cloud security, threat modeling, operations and read-only module posture (cyber insurance, OT, endpoint, AI governance, MCP control plane, Clovin Services delivery). Runnable personas, templates and tools come from the authenticated backend catalog, rather than a promised fixed persona count.
 
 ## Load and authenticate
