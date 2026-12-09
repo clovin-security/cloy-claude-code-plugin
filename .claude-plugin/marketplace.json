@@ -1,0 +1,17 @@
+{
+  "name": "cloy-security",
+  "owner": {
+    "name": "Clovin Security LLP",
+    "url": "https://clovinsec.com"
+  },
+  "description": "CLOY security plugin for Claude Code.",
+  "plugins": [
+    {
+      "name": "cloy-security",
+      "source": "./",
+      "description": "Run authorized security agents and read tenant findings, run status, monitoring, usage and module posture through the hosted CLOY MCP service.",
+      "category": "security",
+      "tags": ["security", "mcp", "cyber-insurance", "ot-security", "endpoint", "ai-governance"]
+    }
+  ]
+}

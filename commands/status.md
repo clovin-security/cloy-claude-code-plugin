@@ -1,0 +1,10 @@
+---
+description: Read CLOY account capabilities and requested run status.
+argument-hint: "[run-id]"
+---
+
+Use tools from the plugin’s `cloy-security-api` MCP server. Claude Code exposes each one as `mcp__plugin_cloy-security_cloy-security-api__<tool>`, where `<tool>` is the canonical name used below; if the tools are deferred, load them through tool search by that name. Never invent a server or connection identifier. If the server is unavailable or not yet linked, use `/mcp` to diagnose or authenticate it and report the failure. Do not fall back to credential-bearing shell requests.
+
+Use `get_mcp_capabilities` to establish an authenticated service response. If `$ARGUMENTS` contains a real run ID, retrieve it with `get_pipeline_status`. Otherwise use `list_pipeline_runs` when permitted and return bounded recent observations. Billing status and monitoring require their respective read permissions and should be called when requested. Do not infer connection success from environment variables or hide tool failures.
+
+When a requested run failed or its start was uncertain, also read `get_mcp_monitoring` with `limit` 50 if permitted and find that run in `runtime.runs`. If its entry has `reconciliationRequired` true or dispatchState reconciliation_required, report that an operator must reconcile that run and the ledger before another assessment. Report a positive `runtime.reconciliationRequiredSampleCount` separately as other runs awaiting reconciliation, which also blocks another assessment; do not attribute that count to the requested run. If the requested run's dispatchState is reconciled, report it as settled and quote the recorded resolution; it no longer blocks another assessment. Do not recommend a new run or a refund, and do not interpret that state as insufficient credits. `get_pipeline_status` omits this flag. If the call fails, `runtime.persistence` is unavailable, `runtime.error` is present, or the run is absent from `runtime.runs`, say its handoff outcome is unknown. Interpret persistence, queue, workerHealth.status, and executionReadiness as the security-operations skill describes; a heartbeat is not execution readiness.

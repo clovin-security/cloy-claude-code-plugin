@@ -1,0 +1,28 @@
+{
+  "name": "cloy-security",
+  "displayName": "CLOY Security",
+  "description": "Run authorized security agents and read tenant findings, run status, monitoring, usage and module posture (cyber insurance, OT, endpoint, AI governance, MCP control plane, Clovin Services delivery) through the hosted CLOY MCP service.",
+  "version": "1.0.0",
+  "author": {
+    "name": "Clovin Security LLP",
+    "url": "https://clovinsec.com"
+  },
+  "homepage": "https://clovinsec.com",
+  "repository": "https://github.com/clovin-security/cloy-claude-code-plugin",
+  "supportUrl": "https://clovinsec.com/support",
+  "privacyPolicyUrl": "https://clovinsec.com/privacy-policy",
+  "termsOfServiceUrl": "https://clovinsec.com/terms-of-service",
+  "icon": "./assets/icon.png",
+  "keywords": [
+    "security",
+    "mcp",
+    "agents",
+    "cyber-insurance",
+    "ot-security",
+    "endpoint",
+    "ai-governance",
+    "mcp-security",
+    "cyber-services"
+  ],
+  "license": "MIT"
+}

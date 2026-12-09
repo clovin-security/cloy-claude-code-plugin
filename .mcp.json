@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "cloy-security-api": {
+      "type": "http",
+      "url": "${CLOY_MCP_URL:-https://mcp.clovinsec.com/api/v1/mcp}"
+    }
+  }
+}

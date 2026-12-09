@@ -1,0 +1,11 @@
+---
+description: Configure hosted CLOY MCP account linking.
+---
+
+Use tools from the plugin’s `cloy-security-api` MCP server. Claude Code exposes each one as `mcp__plugin_cloy-security_cloy-security-api__<tool>`, where `<tool>` is the canonical name used below; if the tools are deferred, load them through tool search by that name. Never invent a server or connection identifier. If the server is unavailable or not yet linked, use `/mcp` to diagnose or authenticate it and report the failure. Do not fall back to credential-bearing shell requests.
+
+Explain that this plugin uses a hosted HTTP MCP connection. The default endpoint is `https://mcp.clovinsec.com/api/v1/mcp`; deployment readiness must be checked by its operator. For a self-hosted deployment, set `CLOY_MCP_URL` to the exact operator-provided HTTPS `/api/v1/mcp` endpoint before launching Claude Code.
+
+Open `/mcp` and select the plugin-provided server to authenticate through its OAuth browser flow. Credentials belong in Claude Code’s credential storage, never chat, plugin files or shell history. For an issuer requiring pre-registration, the operator must provide the real client registration/callback details; use the documented native MCP configuration flow without fabricating them. Do not report connected until a real authenticated read tool succeeds.
+
+Claude Code discovers the issuer from the server's protected-resource metadata and registers itself automatically (client ID metadata document or dynamic client registration), requesting only the scopes the server challenges for. The server advertises just the read-only baseline (`*:read`) up front; write and execute scopes are granted by step-up when a tool needs them. If a tool fails with an insufficient_scope response, the account lacks that read scope: tell the user which module needs it (for example `insurance:read`, `endpoint:read`, `gateway:read`, `identity:read` or `compliance:read` for the Services delivery reads), approve the challenged scope or have an administrator grant it, then run `/mcp` to re-authenticate. Scopes are intersected with the credential owner's live workspace permissions, so a Services billing read also needs `engagements:pay`. Do not widen scopes by editing plugin files. Reads that need a module entitlement fail closed when it is absent; report that as unavailable, not as an empty result.
